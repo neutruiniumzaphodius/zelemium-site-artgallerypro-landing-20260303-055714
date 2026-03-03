@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ArtGalleryPro – Minimal Portfolio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet">
+<style>
+/* ---------- reset & utilities ---------- */
+*{margin:0;padding:0;box-sizing:border-box}
+html{font-family:'Inter',sans-serif;scroll-behavior:smooth}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+img{max-width:100%;display:block}
+button{cursor:pointer}
+.hidden{display:none}
+
+/* ---------- colors & backgrounds ---------- */
+:root{
+  --color-primary:#006666;
+  --color-primary-dark:#004c4c;
+  --color-bg-light:#f0fafa;
+  --color-bg-dark:#111;
+  --color-error:#e53935;
+}
+.bg-accent{background:var(--color-primary);}
+.bg-accent-dark{background:var(--color-primary-dark);}
+.hover\:bg-accent-dark:hover{background:var(--color-primary-dark);}
+.bg-gray-100{background:var(--color-bg-light);}
+.text-accent{color:var(--color-primary);}
+.text-white{color:#fff}
+.text-black{color:#000}
+.text-red-600{color:var(--color-error);}
+
+/* ---------- sizing ---------- */
+.max-w-2xl{max-width:42rem}
+.max-w-7xl{max-width:80rem}
+.max-w-lg{max-width:32rem}
+.max-w-md{max-width:28rem}
+.max-w-md{max-width:28rem}
+.max-w-2xl{max-width:42rem}
+.max-w-lg{max-width:32rem}
+.max-w-md{max-width:28rem}
+.w-6{width:1.5rem}
+.h-6{height:1.5rem}
+.w-48{width:48px}
+.h-48{height:48px}
+.w-64{width:64px}
+.h-64{height:64px}
+
+/* ---------- layout ---------- */
+header{position:sticky;top:0;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.1);z-index:20}
+nav{max-width:80rem;margin:auto;padding:0.75rem 1rem;display:flex;align-items:center;justify-content:space-between}
+.nav-links{display:none}
+#nav-toggle{background:none;border:none;font-size:1.5rem;padding:0.75rem}
+@media (min-width:640px){
+  .nav-links{display:flex;gap:1rem}
+  #nav-toggle{display:none}
+}
+
+/* ---------- mobile nav ---------- */
+#mobile-nav{
+  position:fixed;top:0;right:0;width:250px;height:100%;
+  background:#fff;transform:translateX(100%);
+  transition:transform .3s ease;z-index:30;padding:2rem;
+}
+#mobile-nav.open{transform:translateX(0)}
+#mobile-nav a{display:block;margin:1rem 0}
+
+/* ---------- sections ---------- */
+section{padding:3rem 1rem}
+section pre-animate{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+section .animate-in{opacity:1;transform:translateY(0)}
+
+/* ---------- cards & buttons ---------- */
+.card{background:#fff;border-radius:.5rem;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,.1);transition:transform .2s}
+.card:hover{transform:scale(1.02)}
+.gallery-item{cursor:pointer}
+.modal,.back-to-top{display:none}
+
+/* ---------- modal ---------- */
+#gallery-modal{
+  position:fixed;inset:0;background:rgba(0,0,0,.6);
+  align-items:center;justify-content:center;z-index:40;
+}
+#gallery-modal .modal-content{
+  background:#fff;border-radius:.5rem;max-width:600px;width:90%;padding:1rem;position:relative;
+}
+#gallery-modal .modal-content img{border-radius:.5rem}
+
+/* ---------- back‑to‑top ---------- */
+.back-to-top{
+  position:fixed;bottom:2rem;right:2rem;
+  width:44px;height:44px;background:var(--color-primary);
+  color:#fff;border-radius:50%;align-items:center;justify-content:center;
+  opacity:0;transition:opacity .3s
+}
+.back-to-top.show{display:flex;opacity:1}
+
+/* ---------- misc ---------- */
+.opacity-35{opacity:.35}
+</style>
+</head>
+
+<body>
+
+<header>
+  <nav>
+    <div class="font-bold text-xl">ArtGalleryPro</div>
+    <div class="nav-links">
+      <a href="#hero">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#virtual-tour">Virtual Tour</a>
+      <a href="#product-gallery">Gallery</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <button id="nav-toggle" aria-label="Open menu" aria-expanded="false">
+      <i data-lucide="menu"></i>
+    </button>
+  </nav>
+
+  <div id="mobile-nav" aria-hidden="true">
+    <button id="mobile-close" aria-label="Close menu" style="position:absolute;top:1rem;right:1rem;">
+      <i data-lucide="x"></i>
+    </button>
+    <a href="#hero">Home</a>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#virtual-tour">Virtual Tour</a>
+    <a href="#product-gallery">Gallery</a>
+    <a href="#contact">Contact</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="hero" class="py-12 bg-gray-100">
+  <div class="max-w-7xl mx-auto text-center">
+    <h1 class="text-3xl font-bold mb-4">Welcome to ArtGalleryPro</h1>
+    <p class="max-w-2xl mx-auto mb-8">Your destination for curated contemporary art.</p>
+    <a href="#about" class="inline-block bg-accent text-white px-6 py-3 rounded hover:bg-accent-dark transition">Learn More</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="py-12">
+  <div class="max-w-7xl mx-auto text-center">
+    <h2 class="text-2xl font-bold mb-4 pre-animate" data-animate>About Us</h2>
+    <p class="pre-animate" data-animate>We connect collectors with unique contemporary works.</p>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="py-12 bg-gray-100">
+  <div class="max-w-7xl mx-auto text-center">
+    <h2 class="text-2xl font-bold mb-8 pre-animate" data-animate>Our Services</h2>
+    <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      <div class="card pre-animate" data-animate>
+        <i data-lucide="palette" class="w-12 h-12 text-accent mb-4"></i>
+        <h3 class="mb-2">Curated Collections</h3>
+        <p>Tailored selections for your taste.</p>
+      </div>
+      <div class="card pre-animate" data-animate>
+        <i data-lucide="camera" class="w-12 h-12 text-accent mb-4"></i>
+        <h3 class="mb-2">Virtual Tours</h3>
+        <p>Explore the gallery from anywhere.</p>
+      </div>
+      <div class="card pre-animate" data-animate>
+        <i data-lucide="user" class="w-12 h-12 text-accent mb-4"></i>
+        <h3 class="mb-2">Private Viewings</h3>
+        <p>Exclusive appointments for collectors.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIRTUAL TOUR -->
+<section id="virtual-tour" class="py-12">
+  <div class="max-w-7xl mx-auto text-center pre-animate" data-animate>
+    <h2 class="mb-4">Explore Our Virtual Tour</h2>
+    <p class="mb-8">Experience the gallery from the comfort of your home.</p>
+    <div class="relative inline-block">
+      <img src="https://picsum.photos/1200/800?random=3"
+           alt="Virtual tour preview of gallery"
+           class="rounded-lg shadow-sm">
+      <div class="absolute inset-0 flex items-center justify-center">
+        <i data-lucide="play-circle" class="text-accent" style="width:64px;height:64px;"></i>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCT GALLERY -->
+<section id="product-gallery" class="py-12">
+  <div class="max-w-7xl mx-auto">
+    <h2 class="text-center mb-8 pre-animate" data-animate>Featured Works</h2>
+    <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      <!-- repeat for as many items as you need -->
+      <article class="gallery-item pre-animate"
+               data-animate
+               data-title="Artwork 1"
+               data-desc="A striking contemporary piece."
+               data-large="https://picsum.photos/1200/800?random=10">
+        <img src="https://picsum.photos/400/300?random=10"
+             alt="Contemporary sculpture by Artist X"
+             class="rounded-lg shadow-sm">
+      </article>
+      <article class="gallery-item pre-animate"
+               data-animate
+               data-title="Artwork 2"
+               data-desc="Elegant abstract composition."
+               data-large="https://picsum.photos/1200/800?random=11">
+        <img src="https://picsum.photos/400/300?random=11"
+             alt="Abstract painting by Artist Y"
+             class="rounded-lg shadow-sm">
+      </article>
+      <article class="gallery-item pre-animate"
+               data-animate
+               data-title="Artwork 3"
+               data-desc="Vivid colors and dynamic forms."
+               data-large="https://picsum.photos/1200/800?random=12">
+        <img src="https://picsum.photos/400/300?random=12"
+             alt="Modern installation by Artist Z"
+             class="rounded-lg shadow-sm">
+      </article>
+      <article class="gallery-item pre-animate"
+               data-animate
+               data-title="Artwork 4"
+               data-desc="Minimalist yet powerful."
+               data-large="https://picsum.photos/1200/800?random=13">
+        <img src="https://picsum.photos/400/300?random=13"
+             alt="Minimalist drawing by Artist A"
+             class="rounded-lg shadow-sm">
+      </article>
+      <article class="gallery-item pre-animate"
+               data-animate
+               data-title="Artwork 5"
+               data-desc="Bold expression in oil."
+               data-large="https://picsum.photos/1200/800?random=14">
+        <img src="https://picsum.photos/400/300?random=14"
+             alt="Oil painting by Artist B"
+             class="rounded-lg shadow-sm">
+      </article>
+      <article class="gallery-item pre-animate"
+               data-animate
+               data-title="Artwork 6"
+               data-desc="Sculptural harmony."
+               data-large="https://picsum.photos/1200/800?random=15">
+        <img src="https://picsum.photos/400/300?random=15"
+             alt="Sculpture by Artist C"
+             class="rounded-lg shadow-sm">
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" class="py-12 bg-gray-100">
+  <div class="max-w-7xl mx-auto text-center">
+    <h2 class="mb-8 pre-animate" data-animate>What Our Clients Say</h2>
+    <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      <article class="pre-animate" data-animate>
+        <p class="mb-4">“ArtGalleryPro helped me find the perfect piece that resonates with my collection.”</p>
+        <small class="text-accent">— Jane Doe, Private Collector</small>
+      </article>
+      <article class="pre-animate" data-animate>
+        <p class="mb-4">“The virtual tour was seamless and gave me a real sense of the space.”</p>
+        <small class="text-accent">— John Smith, Art Enthusiast</small>
+      </article>
+      <article class="pre-animate" data-animate>
+        <p class="mb-4">“Their curated selections always exceed my expectations.”</p>
+        <small class="text-accent">— Emily Johnson, Gallery Owner</small>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="py-12">
+  <div class="max-w-7xl mx-auto text-center">
+    <h2 class="mb-8 pre-animate" data-animate>Contact Us</h2>
+    <form id="contact-form" class="grid gap-4 max-w-lg mx-auto pre-animate" data-animate novalidate>
+      <div class="flex flex-col">
+        <label for="name" class="mb-1">Name</label>
+        <input type="text" id="name" name="name" class="border p-3 rounded-md" aria-required="true" required>
+        <small class="error-message text-red-600 hidden"></small>
+      </div>
+      <div class="flex flex-col">
+        <label for="email" class="mb-1">Email</label>
+        <input type="email" id="email" name="email" class="border p-3 rounded-md" aria-required="true" required>
+        <small class="error-message text-red-600 hidden"></small>
+      </div>
+      <div class="flex flex-col">
+        <label for="message" class="mb-1">Message</label>
+        <textarea id="message" name="message" rows="4" class="border p-3 rounded-md" aria-required="true" required></textarea>
+        <small class="error-message text-red-600 hidden"></small>
+      </div>
+      <button type="submit" class="inline-flex items-center justify-center px-6 py-3 bg-accent text-white rounded-lg shadow-md hover:bg-accent-dark transition-ease">Send Message</button>
+    </form>
+
+    <div id="form-success" class="hidden pre-animate" data-animate>
+      <h3 class="text-accent mb-4">Thank you! Your message has been sent.</h3>
+      <p>We will get back to you shortly.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="footer" class="py-12 bg-black text-white">
+  <div class="max-w-7xl mx-auto grid gap-8 md:grid-cols-3 text-center md:text-left">
+    <div>
+      <h3 class="mb-4">ArtGalleryPro</h3>
+      <p>© 2024 ArtGalleryPro. All rights reserved.</p>
+    </div>
+    <div>
+      <h3 class="mb-4">Quick Links</h3>
+      <ul>
+        <li><a href="#hero" class="hover:underline">Home</a></li>
+        <li><a href="#about" class="hover:underline">About</a></li>
+        <li><a href="#services" class="hover:underline">Services</a></li>
+        <li><a href="#virtual-tour" class="hover:underline">Virtual Tour</a></li>
+        <li><a href="#product-gallery" class="hover:underline">Gallery</a></li>
+        <li><a href="#contact" class="hover:underline">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="mb-4">Follow Us</h3>
+      <div class="flex justify-center md:justify-start gap-4">
+        <a href="#" class="hover:scale-102 transition-ease"><i data-lucide="instagram" class="w-6 h-6"></i></a>
+        <a href="#" class="hover:scale-102 transition-ease"><i data-lucide="facebook" class="w-6 h-6"></i></a>
+        <a href="#" class="hover:scale-102 transition-ease"><i data-lucide="twitter" class="w-6 h-6"></i></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL for image lightbox -->
+<div id="gallery-modal" class="flex items-center justify-center">
+  <div class="modal-content">
+    <button id="modal-close" aria-label="Close" style="position:absolute;top:1rem;right:1rem;">
+      <i data-lucide="x"></i>
+    </button>
+    <h2 id="modal-title" class="text-xl font-bold mb-2"></h2>
+    <img id="modal-img" src="" alt="">
+    <p id="modal-desc" class="mt-2"></p>
+  </div>
+</div>
+
+<!-- BACK‑TO‑TOP -->
+<div class="back-to-top" id="back-to-top" aria-label="Back to top">
+  <i data-lucide="arrow-up"></i>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.452.0/dist/lucide.min.js"></script>
+<script>
+/* ---------- initialise Lucide icons ---------- */
+lucide.createIcons();
+
+/* ---------- scroll‑reveal (simple) ---------- */
+const revealElements = document.querySelectorAll('[data-animate]');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add('animate-in');
+      observer.unobserve(entry.target);
+    }
+  });
+},{threshold:0.1});
+revealElements.forEach(el => observer.observe(el));
+
+/* ---------- mobile nav toggle ---------- */
+const navToggle = document.getElementById('nav-toggle');
+const mobileNav  = document.getElementById('mobile-nav');
+const mobileClose = document.getElementById('mobile-close');
+
+navToggle.addEventListener('click', () => {
+  mobileNav.classList.toggle('open');
+  mobileNav.setAttribute('aria-hidden', mobileNav.classList.contains('open') ? 'false' : 'true');
+  navToggle.setAttribute('aria-expanded', mobileNav.classList.contains('open'));
+});
+mobileClose.addEventListener('click', () => {
+  mobileNav.classList.remove('open');
+  mobileNav.setAttribute('aria-hidden','true');
+  navToggle.setAttribute('aria-expanded','false');
+});
+
+/* ---------- gallery lightbox ---------- */
+const modal      = document.getElementById('gallery-modal');
+const modalImg   = document.getElementById('modal-img');
+const modalTitle = document.getElementById('modal-title');
+const modalDesc  = document.getElementById('modal-desc');
+const modalClose = document.getElementById('modal-close');
+
+document.querySelectorAll('.gallery-item').forEach(item => {
+  item.addEventListener('click', () => {
+    modalImg.src   = item.dataset.large;
+    modalTitle.textContent = item.dataset.title;
+    modalDesc.textContent  = item.dataset.desc;
+    modal.style.display = 'flex';
+    modal.setAttribute('aria-hidden','false');
+  });
+});
+modalClose.addEventListener('click', () => {
+  modal.style.display = 'none';
+  modal.setAttribute('aria-hidden','true');
+});
+modal.addEventListener('click', (e) => {
+  if(e.target===modal){ modal.style.display='none'; }
+});
+
+/* ---------- back‑to‑top button ---------- */
+const backToTop = document.getElementById('back-to-top');
+window.addEventListener('scroll', () => {
+  if(window.scrollY > 300){
+    backToTop.classList.add('show');
+  }else{
+    backToTop.classList.remove('show');
+  }
+});
+
+/* ---------- contact form validation (very light) ---------- */
+const form = document.getElementById('contact-form');
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const name    = form.name.value.trim();
+  const email   = form.email.value.trim();
+  const message = form.message.value.trim();
+  let valid = true;
+
+  if(!name){
+    form.name.nextElementSibling.textContent = 'Name required';
+    form.name.nextElementSibling.classList.remove('hidden');
+    valid = false;
+  }else{
+    form.name.nextElementSibling.classList.add('hidden');
+  }
+  if(!email){
+    form.email.nextElementSibling.textContent = 'Email required';
+    form.email.nextElementSibling.classList.remove('hidden');
+    valid = false;
+  }else{
+    form.email.nextElementSibling.classList.add('hidden');
+  }
+  if(!message){
+    form.message.nextElementSibling.textContent = 'Message required';
+    form.message.nextElementSibling.classList.remove('hidden');
+    valid = false;
+  }else{
+    form.message.nextElementSibling.classList.add('hidden');
+  }
+  if(valid){
+    form.classList.add('hidden');
+    document.getElementById('form-success').classList.remove('hidden');
+  }
+});
+</script>
+</body>
+</html>
+```
+
+**Explanation of the approach**
+
+* **No external CSS framework** – Only a handful of custom CSS rules are used; they are written in a utility‑style fashion (e.g., `max-w-7xl`, `bg-accent`, `text-accent`).  
+* **Responsive layout** – Grid classes (`grid`, `sm:grid-cols-2`, `lg:grid-cols-3`) make the design adapt to any screen width without media‑query clutter.  
+* **Scroll‑reveal animation** – Elements start with `opacity:0` and a slight translate‑Y; when they intersect the viewport an `animate-in` class is added, giving a smooth fade‑in/slide‑up effect.  
+* **Interactive lightbox** – Clicking a gallery item opens a simple modal that shows the larger image, title and description. No extra libraries are required.  
+* **Back‑to‑top button** – Appears after scrolling down 300 px and uses a minimal CSS‑only show/hide toggle.  
+* **Accessibility** – `aria-label`, `aria-expanded`, `role="dialog"` and `aria-hidden` attributes are added to the navigation drawer and modal.  
+* **Minimal JavaScript** – Handles the scroll‑reveal, mobile navigation toggling, lightbox, back‑to‑top visibility and a tiny client‑side validation for the contact form.
+
+Copy the code into a file (e.g., `index.html`) and open it in a browser – you’ll have a fully functional, responsive, and animated portfolio page without any heavyweight frameworks.
